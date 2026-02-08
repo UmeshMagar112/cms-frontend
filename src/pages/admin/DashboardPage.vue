@@ -4,8 +4,7 @@
       <div class="text-h4 text-weight-bolder">
         Admin Dashboard
       </div>
-      <q-space />
-      <q-btn flat round icon="notifications" />
+     
     </div>
 
     <div class="row q-col-gutter-lg q-mb-lg">

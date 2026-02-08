@@ -8,30 +8,35 @@
           round
           icon="menu"
           @click="drawer = !drawer"
+          class="lt-lg"
           aria-label="Menu"
         />
         <q-toolbar-title>
           CMS Admin Dashboard
         </q-toolbar-title>
         <q-space />
-        <q-btn flat round dense icon="notifications" />
       </q-toolbar>
     </q-header>
 
     <AdminSidebar v-model="drawer" />
 
     <q-page-container>
-      <router-view />
+      <q-page class="q-pa-md">
+        <router-view />
+      </q-page>
       <AdminFooter />
     </q-page-container>
-
   </q-layout>
 </template>
 
 <script setup>
 import { ref } from 'vue'
+import { useQuasar } from 'quasar'
 import AdminSidebar from './admin/AdminSidebar.vue'
 import AdminFooter from './admin/AdminFooter.vue'
 
-const drawer = ref(true)
+const $q = useQuasar()
+
+// Drawer open by default on desktop (lg and above), closed on mobile
+const drawer = ref($q.screen.gt.md)
 </script>

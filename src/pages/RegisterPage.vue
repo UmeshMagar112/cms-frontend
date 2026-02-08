@@ -28,6 +28,8 @@
           dense
         />
 
+
+        
         <q-input
           v-model="form.email"
           label="Email"
@@ -97,6 +99,17 @@
 
       </q-form>
 
+        <div class="text-center q-mt-sm">
+        <q-btn
+          flat
+          color="primary"
+          label="Login to existing account"
+          @click="goLogin"
+        />
+      </div>
+
+      
+
     </q-card>
   </q-page>
 </template>
@@ -116,6 +129,11 @@ const roles = [
   { label: 'Company', value: 'company' },
   { label: 'Job Seeker', value: 'jobseeker' }
 ]
+
+const goLogin = () => {
+  router.push({ name: 'Login' }) 
+}
+
 
 const form = ref({
   name: '',

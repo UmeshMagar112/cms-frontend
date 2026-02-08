@@ -9,13 +9,7 @@
         dense
         required
       />
-      <q-input
-        v-model="phone"
-        label="Phone"
-        type="text"
-        outlined
-        dense
-      />
+      
       <q-input
         v-model="password"
         label="Password"
@@ -31,6 +25,17 @@
         class="full-width"
         @click="submit"
       />
+
+        <div class="text-center q-mt-sm">
+        <q-btn
+          flat
+          color="primary"
+          label="Don't have an account? Register"
+          @click="goRegister"
+        />
+      </div>
+
+
     </q-form>
   </q-page>
 </template>
@@ -43,15 +48,19 @@ import { useRouter } from 'vue-router'
 const auth = useAuthStore()
 const router = useRouter()
 
+const goRegister = () => {
+  router.push({ name: 'Register' }) 
+}
+
+
 // Form fields
 const email = ref('')
-const phone = ref('')
 const password = ref('')
 
 // Submit function
 const submit = async () => {
-  if (!email.value && !phone.value) {
-    alert('Please enter email or phone')
+  if (!email.value ) {
+    alert('Please enter email ')
     return
   }
   if (!password.value) {
@@ -62,7 +71,6 @@ const submit = async () => {
   try {
     const success = await auth.login({
       email: email.value,
-      phone: phone.value,
       password: password.value
     })
 
